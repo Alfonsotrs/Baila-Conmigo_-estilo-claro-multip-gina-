@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Maqueta de sitio web multipágina para Baila Conmigo con estilo claro tipo revista, bordes redondeados y vistas de inicio, clases, tienda y eventos.">
+<title>Baila Conmigo | Estilo claro</title>
+<style>
+:root{--rojo:#D32F2F;--rojo-c:#FFE5E5;--tinta:#1C1C1C;--papel:#FFFDF9;--arena:#F4EDE2;--gris:#6E6E6E}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;line-height:1.55;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1;font-weight:700}
+a{color:inherit;text-decoration:none}
+.w{width:min(1140px,92%);margin:0 auto}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--rojo-c);color:var(--rojo);font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:700;font-size:.92rem;text-align:center}
+.rojo{background:var(--rojo);color:#fff}
+.tinta{background:var(--tinta);color:#fff}
+.suave{background:var(--arena);color:var(--tinta)}
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--papel);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--rojo);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem}
+.nav{display:flex;gap:20px;font-size:.92rem;font-weight:600}
+.nav a{padding:4px 2px;border-bottom:2px solid transparent}
+.nav a.on,.nav a:hover{color:var(--rojo);border-color:var(--rojo)}
+.hero{display:grid;gap:28px;padding:28px 0 46px}
+.hero h1{font-size:clamp(2.8rem,9vw,5rem)}
+.hero h1 em{color:var(--rojo);font-style:italic}
+.hero p{color:var(--gris);max-width:480px;font-size:1.05rem}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collage div{border-radius:20px;min-height:150px;display:grid;place-items:end start;padding:16px;color:#fff;font-weight:700;font-size:.9rem}
+.collage .a{grid-row:span 2;background:linear-gradient(160deg,#D32F2F,#7F1D1D);min-height:300px}
+.collage .b{background:#2B2B2B}
+.collage .c{background:#E0A800;color:var(--tinta)}
+.tira{background:var(--tinta);color:#fff;border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;font-weight:600;font-size:.9rem}
+.tira span::before{content:"●";color:var(--rojo);margin-right:8px}
+.seccion{padding:60px 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.cab h2{font-size:clamp(2rem,6vw,3rem);margin-top:10px}
+.cab a{font-weight:700;color:var(--rojo)}
+.grid{display:grid;gap:16px}
+.clase{background:#fff;border:1px solid #EEE4D6;border-radius:22px;padding:26px;display:grid;gap:10px}
+.clase .ic{width:52px;height:52px;border-radius:16px;background:var(--arena);display:grid;place-items:center;font-size:1.4rem}
+.clase h3{font-size:1.5rem}
+.clase p{margin:0;color:var(--gris);font-size:.95rem}
+.prod{border-radius:22px;background:var(--arena);padding:16px}
+.prod .img{height:200px;border-radius:16px;background:#E5D9C7;display:grid;place-items:center;color:#8A7B66;font-size:.85rem}
+.prod h3{font-size:1.3rem;margin:14px 0 4px}
+.prod .fila{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.prod .pr{font-weight:800}
+.prod .btn{padding:10px 16px;font-size:.85rem}
+.tabla{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:.92rem}
+.tabla th,.tabla td{padding:14px;text-align:left;border-bottom:1px solid #EEE4D6}
+.tabla th{background:var(--arena)}
+.evento{background:#fff;border-radius:22px;padding:22px;display:grid;gap:12px;border:1px solid #EEE4D6}
+.evento .f{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem;color:var(--rojo);line-height:1}
+.evento h3{font-size:1.5rem}
+.evento p{margin:0;color:var(--gris)}
+.banda{background:var(--rojo);color:#fff;border-radius:28px;padding:40px 28px;display:grid;gap:16px;margin-top:20px}
+.banda h2{font-size:clamp(2.2rem,7vw,3.2rem)}
+.banda p{margin:0;opacity:.92;max-width:500px}
+.banda .btn{background:#fff;color:var(--rojo);justify-self:start}
+.pie{padding:40px 0 30px;color:var(--gris);font-size:.9rem}
+.pie .g{display:grid;gap:22px}
+.pie h4{color:var(--tinta);margin:0 0 8px;font-size:.95rem}
+.pie a{display:block;padding:3px 0}
+.vista[hidden]{display:none}
+@media(min-width:760px){
+.hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:50px 0 70px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.banda{grid-template-columns:1fr auto;align-items:center;padding:56px 48px}
+.pie .g{grid-template-columns:2fr 1fr 1fr}
+.evento{grid-template-columns:90px 1fr auto;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div class="w">
+  <header class="barra">
+    <div class="logo"><i>BC</i> Baila Conmigo</div>
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#clases">Clases</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#eventos">Eventos</a>
+    </nav>
+    <div style="display:flex;gap:12px;font-weight:600;font-size:.92rem">
+      <a href="#">Ingresar</a><a href="#" class="btn suave" style="padding:8px 14px">Carrito (0)</a>
+    </div>
+  </header>
+</div>
+
+<main id="inicio" class="vista">
+  <div class="w">
+    <section class="hero">
+      <div>
+        <span class="pill">Salsa y bachata</span>
+        <h1 style="margin-top:16px">Baila con <em>confianza</em> desde tu primera clase</h1>
+        <p>Clases para todos los niveles, socials y shows en Samborondón, Alborada y Vía a la Costa.</p>
+        <div class="btns">
+          <a href="#clases" class="btn rojo">Reserva tu clase</a>
+          <a href="#tienda" class="btn suave">Ver tienda</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="a">Foto principal de clase</div>
+        <div class="b">Foto de social</div>
+        <div class="c">Foto de evento</div>
+      </div>
+    </section>
+    <div class="tira">
+      <span>Samborondón</span><span>Alborada</span><span>Vía a la Costa</span><span>Medellín</span>
+    </div>
+    <section class="seccion">
+      <div class="cab"><div><span class="pill">Explora</span><h2>¿Qué quieres hacer?</h2></div></div>
+      <div class="grid c3">
+        <a href="#clases" class="clase"><div class="ic">💃</div><h3>Clases</h3><p>Elige tu ritmo y tu sucursal.</p></a>
+        <a href="#tienda" class="clase"><div class="ic">🛍️</div><h3>Tienda</h3><p>Ropa, calzado y pases.</p></a>
+        <a href="#eventos" class="clase"><div class="ic">🎉</div><h3>Eventos</h3><p>Socials, shows y entradas.</p></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="clases" class="vista" hidden>
+  <div class="w">
+    <section class="seccion">
+      <div class="cab"><div><span class="pill">Clases</span><h2>Elige tu ritmo</h2></div></div>
+      <div class="grid c2">
+        <article class="clase"><div class="ic">💃</div><h3>Salsa</h3><p>Desde básico hasta avanzado, con técnica y musicalidad.</p></article>
+        <article class="clase"><div class="ic">🎶</div><h3>Bachata</h3><p>Conexión y movimiento para bailar en cualquier social.</p></article>
+        <article class="clase"><div class="ic">🧒</div><h3>B.C. Kids</h3><p>Ritmo, coordinación y confianza para los más pequeños.</p></article>
+        <article class="clase"><div class="ic">⚽</div><h3>B.C. Fútbol</h3><p>Deporte y diversión para toda la familia.</p></article>
+      </div>
+      <div class="cab" style="margin-top:44px"><h3>Horarios</h3></div>
+      <table class="tabla">
+        <tr><th>Clase</th><th>Sucursal</th><th>Día</th><th>Hora</th></tr>
+        <tr><td>Salsa básico</td><td>Samborondón</td><td>Lunes y miércoles</td><td>19:00</td></tr>
+        <tr><td>Bachata intermedio</td><td>Alborada</td><td>Martes y jueves</td><td>20:00</td></tr>
+        <tr><td>B.C. Kids</td><td>Vía a la Costa</td><td>Sábados</td><td>10:00</td></tr>
+      </table>
+    </section>
+  </div>
+</main>
+
+<main id="tienda" class="vista" hidden>
+  <div class="w">
+    <section class="seccion">
+      <div class="cab"><div><span class="pill">Tienda</span><h2>Viste el ritmo</h2></div></div>
+      <div class="grid c3">
+        <article class="prod"><div class="img">Foto camiseta</div><h3>Camiseta Baila Conmigo</h3><div class="fila"><span class="pr">$00.00</span><a href="#" class="btn tinta">Agregar</a></div></article>
+        <article class="prod"><div class="img">Foto calzado</div><h3>Calzado de baile</h3><div class="fila"><span class="pr">$00.00</span><a href="#" class="btn tinta">Agregar</a></div></article>
+        <article class="prod"><div class="img">Foto pase</div><h3>Pase social</h3><div class="fila"><span class="pr">$00.00</span><a href="#" class="btn rojo">Comprar</a></div></article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="eventos" class="vista" hidden>
+  <div class="w">
+    <section class="seccion">
+      <div class="cab"><div><span class="pill">Eventos</span><h2>Próximas fechas</h2></div></div>
+      <div class="grid">
+        <article class="evento">
+          <div class="f">15<br>AGO</div>
+          <div><h3>¡AZÚCAR! Social Night</h3><p>Música en vivo, DJ, shows especiales y animaciones.</p></div>
+          <a href="#" class="btn tinta">Comprar entrada</a>
+        </article>
+        <article class="evento">
+          <div class="f">SEP<br>12</div>
+          <div><h3>Baile Social Fluido</h3><p>Social y taller con maestros invitados.</p></div>
+          <a href="#" class="btn tinta">Comprar entrada</a>
+        </article>
+      </div>
+      <div class="banda">
+        <div><h2>Próximo social: ¡AZÚCAR!</h2><p>Compra tu entrada antes de que se agoten.</p></div>
+        <a href="#" class="btn">Comprar entrada</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="w g">
+    <div><div class="logo" style="margin-bottom:8px"><i>BC</i> Baila Conmigo</div><p>Clases de salsa y bachata, eventos y tienda oficial.</p></div>
+    <div><h4>Cuenta</h4><a href="#">Iniciar sesión</a><a href="#">Mis pedidos</a><a href="#">Mis pases</a></div>
+    <div><h4>Legal</h4><a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Envíos y devoluciones</a></div>
+  </div>
+</footer>
+
+<script>
+function mostrar(){
+  var id=(location.hash||'#inicio').slice(1);
+  var el=document.getElementById(id);
+  if(!el||!el.classList.contains('vista')) id='inicio';
+  document.querySelectorAll('.vista').forEach(function(v){v.hidden=v.id!==id});
+  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',mostrar);
+mostrar();
+</script>
+</body>
+</html>
